@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026上海中考·跨学科模拟题</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --green: #15803d;
+      --orange: #ea580c;
+      --red: #dc2626;
+      --purple: #7c3aed;
+      --teal: #0d9488;
+      --bg: #f0fdf4;
+      --card: #ffffff;
+      --border: #bbf7d0;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ─── Header ─────────────────────── */
+    .header {
+      background: linear-gradient(135deg, #14532d 0%, #15803d 50%, #22c55e 100%);
+      color: white;
+      padding: 28px 20px 22px;
+      text-align: center;
+    }
+    .header h1 { font-size: 22px; margin-bottom: 6px; }
+    .header .sub { font-size: 13px; opacity: 0.85; }
+
+    /* ─── Nav ────────────────────────── */
+    .nav {
+      display: flex;
+      overflow-x: auto;
+      background: white;
+      border-bottom: 2px solid var(--border);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .nav-btn {
+      flex: 1; min-width: 110px;
+      padding: 12px 6px;
+      border: none; background: none;
+      font-size: 13px; font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .nav-btn.active { color: var(--green); border-bottom-color: var(--green); background: #f0fdf4; }
+    .nav-btn:hover { background: #dcfce7; }
+
+    /* ─── Tab Content ─────────────────── */
+    .tab { display: none; padding: 16px 12px 80px; max-width: 800px; margin: 0 auto; }
+    .tab.active { display: block; }
+
+    /* ─── Card ────────────────────────── */
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      border-left: 5px solid var(--green);
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-icon { font-size: 20px; }
+
+    /* ─── Tables ──────────────────────── */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 10px 0;
+    }
+    .data-table th {
+      background: #166534;
+      color: white;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .data-table td {
+      border: 1px solid #bbf7d0;
+      padding: 7px 6px;
+      text-align: center;
+    }
+    .data-table tr:nth-child(even) td { background: #f0fdf4; }
+    .data-table tr:hover td { background: #dcfce7; }
+
+    /* ─── Question Block ──────────────── */
+    .q-block {
+      background: #fefce8;
+      border-left: 5px solid #ca8a04;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+    .q-num {
+      display: inline-block;
+      background: #ca8a04;
+      color: white;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 2px 10px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+    .q-score { color: #ea580c; font-weight: 600; font-size: 12px; margin-left: 8px; }
+    .q-stem { font-size: 14px; margin: 8px 0; line-height: 1.8; }
+    .opts { margin: 8px 0 0 16px; }
+    .opts li { margin: 5px 0; font-size: 13px; }
+
+    /* ─── Answer Key ──────────────────── */
+    .answer-box {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 10px 0;
+    }
+    .answer-label {
+      font-weight: 700;
+      color: #15803d;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .answer-text { font-size: 14px; line-height: 1.9; }
+    .score-break {
+      background: #fff7ed;
+      border-left: 3px solid #ea580c;
+      border-radius: 0 6px 6px 0;
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-size: 13px;
+    }
+
+    /* ─── Knowledge tag ───────────────── */
+    .k-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 8px;
+      margin: 2px 3px;
+    }
+    .k-bio { background: #dcfce7; color: #166534; }
+    .k-geo { background: #dbeafe; color: #1e40af; }
+    .k-eco { background: #f3e8ff; color: #6b21a8; }
+    .k-skill { background: #fff7ed; color: #9a3412; }
+
+    /* ─── Tip boxes ───────────────────── */
+    .tip-box {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border-left: 4px solid #dc2626;
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+
+    /* ─── Section divider ─────────────── */
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #14532d;
+      margin: 18px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #bbf7d0;
+    }
+
+    /* ─── Map placeholder ────────────── */
+    .map-box {
+      background: #e0f2fe;
+      border: 2px dashed #38bdf8;
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      margin: 12px 0;
+      color: #0369a1;
+      font-size: 13px;
+    }
+    .map-inner {
+      background: white;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+      text-align: left;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    @media(max-width: 500px) {
+      .header h1 { font-size: 18px; }
+      .nav-btn { font-size: 11px; padding: 10px 4px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════ Header ════════════ -->
+<div class="header">
+  <div style="font-size:38px;margin-bottom:6px">🛰️</div>
+  <h1>2026上海中考·跨学科案例分析模拟题</h1>
+  <div class="sub">依据近5年命题规律 + 2026最新考情预测 · 崇明东滩候鸟驿站</div>
+</div>
+
+<!-- ════════════ Nav ════════════ -->
+<div class="nav">
+  <button class="nav-btn active" onclick="showTab('intro')">📋 案例背景</button>
+  <button class="nav-btn" onclick="showTab('questions')">📝 模拟试题</button>
+  <button class="nav-btn" onclick="showTab('answers')">✅ 参考答案</button>
+  <button class="nav-btn" onclick="showTab('analysis')">🔍 逐题精讲</button>
+  <button class="nav-btn" onclick="showTab('strategy')">🎯 冲刺策略</button>
+</div>
+
+<!-- ════════════ TAB1: 案例背景 ════════════ -->
+<div id="tab-intro" class="tab active">
+
+  <div class="card" style="border-left-color:#15803d">
+    <div class="card-title">
+      <span class="card-icon">🗺️</span>
+      案例背景 · 崇明东滩候鸟驿站
+    </div>
+    <p style="font-size:13px;line-height:1.9;color:#374151">
+      崇明东滩位于上海崇明岛最东端，地处长江入海口，是我国规模最大的河口型潮汐滩涂湿地之一，2002年被列入<strong>国际重要湿地名录</strong>。作为<strong>东亚—澳大利西亚候鸟迁徙路线</strong>上的关键驿站，每年有超过100万只次候鸟在此停歇、觅食和越冬。
+    </p>
+    <div style="background:#f0fdf4;border-radius:8px;padding:12px 14px;margin-top:12px;font-size:12px;line-height:1.9">
+      📌 <strong>为什么要考这个案例？</strong><br>
+      ① 上海本地真实生态工程（东滩生态修复是全球成功案例）；<br>
+      ② 同时覆盖生物（候鸟迁徙、生态系统）和地理（河口湿地、人类活动）核心考点；<br>
+      ③ 符合2026命题方向："真实情境 + 生态热点 + 图表分析"。
+    </div>
+  </div>
+
+  <!-- 地图示意 -->
+  <div class="card">
+    <div class="card-title">
+      <span class="card-icon">🗺️</span>
+      图1 · 崇明东滩地理位置（示意）
+    </div>
+    <div class="map-box">
+      <div style="font-weight:700;margin-bottom:6px">示意图说明（考试时的读图题即基于此）</div>
+      <div class="map-inner">
+        📍 <strong>上海中心城区</strong> — 位于上海市中部偏西<br>
+        ➡️ 向<strong>正东方向</strong>约50km，到达崇明岛<br>
+        ➡️ 崇明岛最东端即为<strong>崇明东滩湿地</strong><br>
+        🌏 东亚—澳大利西亚迁徙路线：<br>
+        &nbsp;&nbsp;&nbsp; 阿拉斯加/西伯利亚（繁殖地）<br>
+        &nbsp;&nbsp;&nbsp; ↓ 向南迁徙<br>
+        &nbsp;&nbsp;&nbsp; 🟢 <strong>崇明东滩</strong>（中转补给站）<br>
+        &nbsp;&nbsp;&nbsp; ↓ 继续向南<br>
+        &nbsp;&nbsp;&nbsp; 澳大利亚/新西兰（越冬地）
+      </div>
+    </div>
+  </div>
+
+  <!-- 数据表格 -->
+  <div class="card">
+    <div class="card-title">
+      <span class="card-icon">📊</span>
+      表1 · 崇明东滩湿地修复前后生态数据对比
+    </div>
+    <table class="data-table">
+      <tr>
+        <th>年份</th><th>湿地面积<br>(km²)</th><th>水质<br>等级</th><th>记录鸟类<br>种类数</th><th>越冬候鸟<br>峰值(万只)</th><th>外来入侵植物<br>覆盖面积(亩)</th>
+      </tr>
+      <tr><td><strong>2013（修复前）</strong></td><td>约210</td><td>Ⅳ类</td><td>178种</td><td>约12万只</td><td>约18000亩</td></tr>
+      <tr><td><strong>2018（修复中）</strong></td><td>约235</td><td>Ⅲ类</td><td>226种</td><td>约68万只</td><td>约7200亩</td></tr>
+      <tr style="background:#dcfce7"><td><strong>2024（修复后）</strong></td><td>约255</td><td>Ⅱ—Ⅲ类</td><td>298种</td><td>约126万只</td><td>约350亩</td></tr>
+    </table>
+    <div style="font-size:11px;color:#64748b;margin-top:6px">注：水质等级Ⅰ类最优，Ⅴ类最差；外来入侵植物主要指互花米草，会侵占本土植物生存空间。</div>
+  </div>
+
+  <!-- 候鸟生物特征 -->
+  <div class="card">
+    <div class="card-title">
+      <span class="card-icon">🦅</span>
+      阅读材料 · 候鸟迁徙的生物基础
+    </div>
+    <ul style="font-size:13px;line-height:2;padding-left:18px">
+      <li><strong>能量储备</strong>：候鸟迁徙前大量进食，在体内积累<strong>脂肪</strong>（主要能量来源），部分物种体重可翻倍。</li>
+      <li><strong>导航机制</strong>：利用地磁场、星辰、太阳位置和海岸线地形进行定向导航。</li>
+      <li><strong>中途停歇</strong>：无法一次性飞完全程，需在迁徙路线上的湿地停歇<strong>3—7天</strong>，补充能量。</li>
+      <li><strong>生态指示</strong>：候鸟对水质和栖息地质量要求极高，被列为<strong>环境质量指示生物</strong>。</li>
+      <li><strong>本土 vs 外来</strong>：互花米草（外来入侵植物）根系密集，导致本土植被（如海三棱藨草）减少，底栖动物（候鸟食物）随之减少。</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ════════════ TAB2: 模拟试题 ════════════ -->
+<div id="tab-questions" class="tab">
+
+  <div class="card" style="border-left-color:#ca8a04">
+    <div class="card-title">
+      <span class="card-icon">📝</span>
+      2026模拟题 · 崇明东滩候鸟驿站（满分15分）
+    </div>
+    <div style="background:#fefce8;border-radius:8px;padding:10px 14px;font-size:12px;margin-bottom:12px">
+      ⏰ 建议答题时间：20分钟　·　共5题（42-46题）　·　请结合案例背景、表1和地图示意作答
+    </div>
+
+    <!-- Q42 -->
+    <div class="q-block">
+      <div><span class="q-num">第42题</span><span class="q-score">（选择题，2分）</span></div>
+      <div class="q-stem">
+        根据"崇明东滩地理位置示意图"，崇明东滩位于上海中心城区的什么方向？
+      </div>
+      <ol class="opts" type="A">
+        <li>正北方向</li>
+        <li>正东方向</li>
+        <li>西南方向</li>
+        <li>东南方向</li>
+      </ol>
+    </div>
+
+    <!-- Q43 -->
+    <div class="q-block">
+      <div><span class="q-num">第43题</span><span class="q-score">（选择题，2分）</span></div>
+      <div class="q-stem">
+        候鸟在迁徙前大量进食、在体内积累脂肪，其主要意义是：
+      </div>
+      <ol class="opts" type="A">
+        <li>脂肪是候鸟迁徙过程中最主要的能量来源</li>
+        <li>脂肪可以帮助候鸟在夜间导航定位</li>
+        <li>脂肪能增加候鸟体重，使其飞得更高更稳定</li>
+        <li>脂肪是候鸟繁殖季节用来吸引异性的物质</li>
+      </ol>
+    </div>
+
+    <!-- Q44 -->
+    <div class="q-block">
+      <div><span class="q-num">第44题</span><span class="q-score">（选择题，2分）</span></div>
+      <div class="q-stem">
+        根据表1，2013—2024年崇明东滩湿地修复工程取得了显著成效。下列哪项<strong>不是</strong>湿地修复带来的直接生态效益？
+      </div>
+      <ol class="opts" type="A">
+        <li>湿地面积增加，候鸟栖息地范围扩大</li>
+        <li>水质改善，底栖动物（候鸟食物）数量回升</li>
+        <li>崇明岛旅游业收入显著增加，地方经济受益</li>
+        <li>本土植被恢复，生态系统稳定性增强</li>
+      </ol>
+    </div>
+
+    <!-- Q44 -->
+    <div class="q-block">
+      <div><span class="q-num">第44题</span><span class="q-score">（简答题，2分）</span></div>
+      <div class="q-stem">
+        从<strong>生物和地理两个角度</strong>，分析崇明东滩成为东亚—澳大利西亚候鸟迁徙路线上"关键驿站"的原因。（共2分）
+      </div>
+    </div>
+
+    <!-- Q45 -->
+    <div class="q-block">
+      <div><span class="q-num">第45题</span><span class="q-score">（简答题，3分）</span></div>
+      <div class="q-stem">
+        根据材料，分析崇明东滩湿地修复前（2013年前后）候鸟数量较少的主要原因。（至少写出3点，共3分）
+      </div>
+    </div>
+
+    <!-- Q46（压轴题） -->
+    <div class="q-block">
+      <div><span class="q-num">第46题</span><span class="q-score">（简答题，6分）</span></div>
+      <div class="q-stem">
+        有观点认为："湿地修复工程投入巨大，不如把资金用于城市建设。"请结合本案例，从<strong>生态保护与可持续发展的关系</strong>角度，对该观点进行评述。（6分）
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════ TAB3: 参考答案 ════════════ -->
+<div id="tab-answers" class="tab">
+
+  <div class="card" style="border-left-color:#15803d">
+    <div class="card-title">
+      <span class="card-icon">✅</span>
+      参考答案 · 逐题对照
+    </div>
+
+    <div class="answer-box">
+      <div class="answer-label">第42题（2分）</div>
+      <div class="answer-text">
+        <strong>答案：B（正东方向）</strong><br>
+        解析：上海中心城区位于上海市中部偏西，崇明岛在其正东方，东滩位于崇明岛最东端，故为正东方向。
+      </div>
+    </div>
+
+    <div class="answer-box">
+      <div class="answer-label">第43题（2分）</div>
+      <div class="answer-text">
+        <strong>答案：A（脂肪是候鸟迁徙过程中最主要的能量来源）</strong><br>
+        解析：候鸟迁徙路程长达数千公里，需消耗大量能量，迁徙前积累的脂肪是其主要的能量储备形式。
+      </div>
+    </div>
+
+    <div class="answer-box">
+      <div class="answer-label">第44题（2分）</div>
+      <div class="answer-text">
+        <strong>答案：C（崇明岛旅游业收入显著增加，地方经济受益）</strong><br>
+        解析：本题问"不是直接生态效益"的选项。A、B、D均为生态系统本身的改善，C属于经济效益，不是生态效益。
+      </div>
+    </div>
+
+    <div class="answer-box">
+      <div class="answer-label">第45题（2分）</div>
+      <div class="answer-text">
+        <strong>参考答案：</strong><br>
+        <span class="k-tag k-geo">地理角度（1分）</span> 位于长江入海口，淡水与海水交汇，形成广阔潮滩湿地；地处东亚—澳大利西亚候鸟迁徙路线上，地理位置优越，是候鸟南迁的必经之地。<br><br>
+        <span class="k-tag k-bio">生物角度（1分）</span> 湿地底栖动物（贝类、螺类、蟹类）丰富，为候鸟提供充足的食物资源；湿地面积广阔，为候鸟提供安全的停歇和越冬场所。
+      </div>
+    </div>
+
+    <div class="answer-box">
+      <div class="answer-label">第46题（3分）</div>
+      <div class="answer-text">
+        <strong>参考答案（答对3点即得3分）：</strong><br>
+        <span class="k-tag k-geo">①（1分）</span> 湿地面积较小（2013年约210km²），候鸟栖息地不足；外来入侵植物互花米草大面积覆盖（约18000亩），本土植被减少。<br><br>
+        <span class="k-tag k-bio">②（1分）</span> 水质较差（Ⅳ类），底栖动物（候鸟食物来源）数量少，候鸟觅食条件差。<br><br>
+        <span class="k-tag k-eco">③（1分）</span> 生态系统稳定性差，候鸟停歇和越冬的安全保障不足，导致候鸟种类数和数量均较低。
+      </div>
+    </div>
+
+    <div class="answer-box">
+      <div class="answer-label">第47题（4分）</div>
+      <div class="answer-text">
+        <strong>参考答案（答对4点即得4分，需体现"评述"而非单纯赞同或反对）：</strong><br><br>
+        <span class="k-tag k-eco">①（1分）</span> 该观点片面。湿地修复虽投入大，但其生态价值（候鸟保护、碳汇功能、水质净化）远超短期经济收益。<br><br>
+        <span class="k-tag k-geo">②（1分）</span> 生态保护与经济发展并不矛盾：修复后的湿地可支撑生态旅游，带动地方经济可持续发展（如崇明世界级生态岛建设）。<br><br>
+        <span class="k-tag k-bio">③（1分）</span> 候鸟是环境质量指示生物，湿地修复改善了区域生态环境，对上海整体的生态安全具有重要意义。<br><br>
+        <span class="k-tag k-skill">④（1分）</span> 可持续发展理念要求"在不牺牲未来世代利益的前提下满足当代需求"，湿地修复正是这一理念的体现。
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════ TAB4: 逐题精讲 ════════════ -->
+<div id="tab-analysis" class="tab">
+
+  <div class="card" style="border-left-color:#ea580c">
+    <div class="card-title">
+      <span class="card-icon">🔍</span>
+      逐题精讲 · 得分逻辑拆解
+    </div>
+    <div style="background:#fff7ed;border-radius:8px;padding:10px 14px;font-size:12px;margin-bottom:4px">
+      💡 本页不只给答案，更教你"这道题在考什么、怎么想、怎样写才得分"
+    </div>
+  </div>
+
+  <!-- Q42 精讲 -->
+  <div class="card">
+    <div class="card-title">
+      <span class="card-icon">🔢</span>
+      第42题精讲 · 读图能力（送分题）
+    </div>
+    <div class="score-break">
+      <strong>📌 考查能力</strong>：信息提取与处理（地理读图）<br>
+      <strong>🎯 得分关键</strong>：看清"崇明岛在上海的哪一侧"，不要被"长江入海口"迷惑而选"东南"
+    </div>
+    <div class="tip-box">
+      <strong>✅ 正确思路</strong>：上海中心城区（人民广场）为参照点 → 崇明岛在其正北偏东 → 东滩在崇明岛最东端 → 相对中心城区为<strong>正东方向</strong>（精确说是东北偏东，但选项只有"正东"最接近）。
+    </div>
+    <div class="warn-box">
+      <strong>❌ 常见错误</strong>：选D（东南）。原因：把"长江入海口朝南"和"崇明位置"混淆。牢记：崇明岛横在长江口北侧，东滩在最东端，是正东！
+    </div>
+    <div style="margin-top:10px">
+      <span class="k-tag k-geo">地理读图</span>
+      <span class="k-tag k-skill">信息提取</span>
+    </div>
+  </div>
+
+  <!-- Q43 精讲 -->
+  <div class="card">
+    <div class="card-title">
+      <span class="card-icon">🦅</span>
+      第43题精讲 · 生物基础知识（送分题）
+    </div>
+    <div class="score-break">
+      <strong>📌 考查能力</strong>：生命科学基础知识（鸟类的能量代谢）<br>
+      <strong>🎯 得分关键</strong>：认出"脂肪是鸟类长距离迁徙的主要能量储备"
+    </div>
+    <div class="tip-box">
+      <strong>✅ 正确思路</strong>：鸟类迁徙前大量进食 → 能量以<strong>脂肪</strong>形式储存在体内 → 迁徙途中逐步消耗 → 脂肪是最主要的能量来源（A正确）。导航靠地磁场/星辰，与脂肪无关（B错）；体重过大会增加飞行负担（C错）；脂肪与求偶无直接关系（D错）。
+    </div>
+    <div class="warn-box">
+      <strong>❌ 易错点</strong>：有同学选B，因为"听说过鸟靠磁场导航"。注意：题干问的是"积累脂肪的意义"，导航和脂肪是两件事！
+    </div>
+    <div style="margin-top:10px">
+      <span class="k-tag k-bio">鸟类代谢</span>
+      <span class="k-tag k-bio">能量储备</span>
+    </div>
+  </div>
+
+  <!-- Q44 精讲 -->
+  <div class="card">
+    <div class="card-title">
+      <span class="card-icon">📊</span>
+      第44题精讲 · 读表+概念辨析（易错题）
+    </div>
+    <div class="score-break">
+      <strong>📌 考查能力</strong>：信息提取 + 概念辨析（生态效益 vs 经济效益）<br>
+      <strong>🎯 得分关键</strong>：题干有"不是"二字，是<strong>反向选择题</strong>，看清楚再答！
+    </div>
+    <div class="tip-box">
+      <strong>✅ 正确思路</strong>："生态效益"指对生态系统本身的改善（栖息地、水质、生物多样性）。C选项"旅游业收入增加"属于<strong>经济效益</strong>，不是生态效益，故选C。<br><br>
+      <strong>📌 题型特征</strong>：2024、2025年都出现了"下列哪项<strong>不是</strong>……"的反向选择，务必圈出"不是/不属于/不包括"等关键词！
+    </div>
+    <div class="warn-box">
+      <strong>❌ 高频失分</strong>：学生做题太快，忽略"不是"二字，选了A或B（它们都是生态效益，是正确陈述，但不是本题答案）。
+    </div>
+    <div style="margin-top:10px">
+      <span class="k-tag k-eco">生态效益</span>
+      <span class="k-tag k-skill">反向选择</span>
+      <span class="k-tag k-skill">读表</span>
+    </div>
+  </div>
+
+  <!-- Q45 精讲 -->
+  <div class="card">
+    <div class="card-title">
+      <span class="card-icon">🌉</span>
+      第45题精讲 · 双视角答题（经典题，2分）
+    </div>
+    <div class="score-break">
+      <strong>📌 考查能力</strong>：问题分析与质疑（生物+地理双视角）<br>
+      <strong>🎯 满分公式</strong>：地理角度（1分）+ 生物角度（1分）= 2分<br>
+      <strong>⚠️ 警告</strong>：只写1个角度最多得1分！必须"地理+生物"都要写！
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">🌟 满分答案示范</div>
+      <div class="answer-text">
+        <strong>地理角度（1分）</strong>：崇明东滩位于长江入海口，淡水与海水交汇，形成了广阔的潮滩湿地；同时地处东亚—澳大利西亚候鸟迁徙路线上，地理位置优越，是候鸟南迁的必经之地。<br><br>
+        <strong>生物角度（1分）</strong>：湿地底栖动物（贝类、螺类、蟹类等）资源丰富，为候鸟提供了充足的食物；湿地范围广阔，能为大量候鸟提供安全的停歇和越冬场所。
+      </div>
+    </div>
+    <div class="tip-box">
+      <strong>✅ 答题模板</strong>：<br>
+      地理角度：位置描述 + 自然条件（气候/地形/水文）+ 对生物的影响<br>
+      生物角度：食物来源 + 栖息条件 + 生命活动需求
+    </div>
+    <div class="warn-box">
+      <strong>❌ 典型失分写法</strong>："因为崇明东滩地方大，鸟可以在那里休息。"<br>
+      → 大白话，没有分角度，没有术语，得0分！<br>
+      → 改为："地理角度：……；生物角度：……"分点作答，用术语，得2分！
+    </div>
+    <div style="margin-top:10px">
+      <span class="k-tag k-geo">地理角度</span>
+      <span class="k-tag k-bio">生物角度</span>
+      <span class="k-tag k-skill">双视角</span>
+    </div>
+  </div>
+
+  <!-- Q46 精讲 -->
+  <div class="card">
+    <div class="card-title">
+      <span class="card-icon">🔎</span>
+      第46题精讲 · 因果链推断（难题，3分）
+    </div>
+    <div class="score-break">
+      <strong>📌 考查能力</strong>：问题分析与质疑（从材料中提取原因，构建因果链）<br>
+      <strong>🎯 满分公式</strong>：1个原因 = 1条完整因果链 = 1分；写满3条 = 3分<br>
+      <strong>📌 数据来源</strong>：表1（2013年数据）+ 阅读材料（互花米草入侵）
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">🌟 满分答案示范（3条）</div>
+      <div class="answer-text">
+        <strong>① 栖息地不足（1分）</strong>：2013年湿地面积仅约210km²，且外来入侵植物互花米草覆盖约18000亩，挤占本土植被生存空间，候鸟可用栖息地严重不足。<br><br>
+        <strong>② 食物资源匮乏（1分）</strong>：水质较差（Ⅳ类），湿地底栖动物（候鸟主要食物）数量少，无法为大量候鸟提供充足的食物补给。<br><br>
+        <strong>③ 生态系统不稳定（1分）</strong>：入侵物种导致本土生态系统结构单一、稳定性差，候鸟停歇和越冬的安全保障不足，因而种类和数量均较低。
+      </div>
+    </div>
+    <div class="tip-box">
+      <strong>✅ 从表1提取信息的技巧</strong>：<br>
+      2013年 vs 2024年对比 → 修复前"差"的是什么？<br>
+      · 面积小（210 vs 255）→ 栖息地不足<br>
+      · 水质差（Ⅳ类 vs Ⅱ—Ⅲ类）→ 食物少<br>
+      · 鸟类种类少（178 vs 298）→ 生态不稳定<br>
+      · 入侵植物多（18000亩 vs 350亩）→ 本土植被受威胁
+    </div>
+    <div class="warn-box">
+      <strong>❌ 失分写法</strong>："因为2013年环境不好，所以鸟少。"<br>
+      → 没有从表中提取具体数据，没有完整因果链，得0分！<br>
+      → 必须：具体数据（210km²、Ⅳ类、18000亩）+ 因果链（A→B→C）+ 结论
+    </div>
+    <div style="margin-top:10px">
+      <span class="k-tag k-skill">读表</span>
+      <span class="k-tag k-skill">因果链</span>
+      <span class="k-tag k-bio">生态系统</span>
+      <span class="k-tag k-geo">环境因子</span>
+    </div>
+  </div>
+
+  <!-- Q47 精讲 -->
+  <div class="card">
+    <div class="card-title">
+      <span class="card-icon">💬</span>
+      第47题精讲 · 创新性评述（压轴题，4分）
+    </div>
+    <div class="score-break">
+      <strong>📌 考查能力</strong>：结论阐述与创新（评述观点 + 提出自己的见解）<br>
+      <strong>🎯 满分公式</strong>：观点评判（1分）+ 理由①（1分）+ 理由②（1分）+ 升华结论（1分）= 4分<br>
+      <strong>⚠️ 注意</strong>：不能只说"同意"或"不同意"，必须<strong>评述</strong>（先评价观点片面性，再正面阐述正确关系）！
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">🌟 满分答案示范</div>
+      <div class="answer-text">
+        <strong>① 评价观点（1分）</strong>：该观点是片面的。湿地修复投入大，但其生态价值远超短期经济成本，不能仅以经济建设为唯一目标。<br><br>
+        <strong>② 生态价值（1分）</strong>：湿地具有候鸟保护、碳汇功能、水质净化、防洪调蓄等重要生态服务功能，这些功能对区域可持续发展具有重要意义。<br><br>
+        <strong>③ 生态与经济的统一（1分）</strong>：生态修复与经济发展并不矛盾。修复后的崇明东滩可支撑生态旅游、绿色农业，带动地方经济可持续增长（如崇明世界级生态岛建设）。<br><br>
+        <strong>④ 可持续发展理念（1分）</strong>：根据可持续发展理念，应在不牺牲未来世代利益的前提下满足当代需求。湿地修复正是兼顾当代与未来、兼顾生态与经济的正确选择。
+      </div>
+    </div>
+    <div class="tip-box">
+      <strong>✅ "评述类"题目的答题结构</strong>：<br>
+      第1句：指出观点的合理性与片面性（不全盘否定，也不全盘肯定）<br>
+      第2句：从案例中找证据支持你的立场<br>
+      第3句：上升到理念/原理高度（可持续发展/人地协调/生态文明建设）<br>
+      第4句：总结升华
+    </div>
+    <div class="warn-box">
+      <strong>❌ 两种极端失分写法</strong>：<br>
+      写法A（太简短）："不同意，因为湿地很重要。"→ 只有态度，没有分析，最多1分。<br>
+      写法B（太偏激）："完全同意，城市建设的钱更重要。"→ 与生态文明建设方向相悖，最多1分。<br>
+      → 正确写法：<strong>先评述（片面性），再从生态+经济统一角度分析，最后升华到可持续发展理念</strong>。
+    </div>
+    <div style="margin-top:10px">
+      <span class="k-tag k-skill">评述题</span>
+      <span class="k-tag k-eco">可持续发展</span>
+      <span class="k-tag k-geo">人地关系</span>
+      <span class="k-tag k-skill">创新作答</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════ TAB5: 冲刺策略 ════════════ -->
+<div id="tab-strategy" class="tab">
+
+  <div class="card" style="border-left-color:#7c3aed">
+    <div class="card-title">
+      <span class="card-icon">🎯</span>
+      2026跨学科 · 冲刺提分策略
+    </div>
+    <div style="background:#ede9fe;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.9">
+      📌 本页基于本套模拟题的答题情况，总结2026年冲刺阶段最有效的提分方法。
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span class="card-icon">📊</span>
+      模拟题得分诊断
+    </div>
+    <table class="data-table">
+      <tr><th>分数段</th><th>对应能力水平</th><th>主要问题</th><th>冲刺建议</th></tr>
+      <tr><td><strong>13—15分</strong></td><td>优秀</td><td>个别细节扣分</td><td>保持手感，每天1题保持状态</td></tr>
+      <tr style="background:#fefce8"><td><strong>10—12分</strong></td><td>良好，冲击满分</td><td>双视角漏写 / 因果链不完整</td><td>专项练习Q45、Q46类题目</td></tr>
+      <tr style="background:#fff7ed"><td><strong>7— 9分</strong></td><td>基础薄弱</td><td>术语缺乏 / 读表能力弱 / 大白话作答</td><td>先背术语表，再练读表题</td></tr>
+      <tr style="background:#fef2f2"><td><strong>7分以下</strong></td><td>需系统复习</td><td>知识点缺失 / 不会读图 / 无法构建因果链</td><td>先复习生命科学+地理基础，再做模拟题</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span class="card-icon">📋</span>
+      2026高频考点速查表
+    </div>
+    <div class="sub-heading" style="font-weight:700;margin:10px 0 6px;color:#15803d">生物类（生命科学）</div>
+    <ul style="font-size:13px;line-height:2;padding-left:18px">
+      <li>候鸟迁徙：能量来源（脂肪）、导航机制、停歇补给的生物学意义</li>
+      <li>生态系统：生产者/消费者/分解者、食物链/食物网、物质循环与能量流动</li>
+      <li>生物多样性：物种多样性、遗传多样性、生态系统多样性的意义</li>
+      <li>适应环境：生物对环境的适应性特征（如候鸟迁徙是对季节变化的适应）</li>
+    </ul>
+    <div class="sub-heading" style="font-weight:700;margin:10px 0 6px;color:#1d4ed8">地理类</div>
+    <ul style="font-size:13px;line-height:2;padding-left:18px">
+      <li>湿地功能：水源涵养、水质净化、生物多样性维护、碳汇功能</li>
+      <li>人类活动对湿地的影响：围垦、污染、外来物种入侵、生态修复</li>
+      <li>候鸟迁徙的地理背景：迁徙路线、停歇地的地理特征（位置、气候、水文）</li>
+      <li>人地关系：人地矛盾、可持续发展、生态文明建设</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span class="card-icon">✍️</span>
+      答题规范 · 4条铁律
+    </div>
+    <div style="background:#f0fdf4;border-radius:8px;padding:14px;font-size:13px;line-height:2.2">
+      1️⃣ <strong>分点作答</strong>：每个角度/每个原因单独成点，标序号①②③，阅卷老师一眼看到给分点。<br>
+      2️⃣ <strong>双视角意识</strong>：题目出现"从生物和地理两个角度"→ 少一个角度直接扣1分。<br>
+      3️⃣ <strong>术语代替大白话</strong>："地方大"→"栖息地范围广阔"；"水好"→"水质改善，达Ⅱ—Ⅲ类"。 <br>
+      4️⃣ <strong>因果链完整</strong>：A→B→C，不能只写A和C，漏掉中间的B。
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span class="card-icon">🗓️</span>
+      最后两周冲刺计划
+    </div>
+    <table class="data-table">
+      <tr><th>时间</th><th>任务</th><th>目标</th></tr>
+      <tr><td>第1—3天</td><td>背诵术语表（生物+地理各20个）</td><td>解决"大白话"失分</td></tr>
+      <tr><td>第4—7天</td><td>专项练习读图读表题（每天2题）</td><td>解决"不会用数据"失分</td></tr>
+      <tr><td>第8—10天</td><td>双视角答题专项（生物+地理各写5题）</td><td>解决"角度不全"失分</td></tr>
+      <tr><td>第11—14天</td><td>完整模拟题限时训练（每天1套）</td><td>提升答题速度和规范度</td></tr>
+    </table>
+  </div>
+
+</div>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+</script>
+</body>
+</html>
